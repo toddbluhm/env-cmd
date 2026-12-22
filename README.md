@@ -51,6 +51,23 @@ To use a custom env filename or path, pass the `-f` flag. This is a major breaki
 ./node_modules/.bin/env-cmd -f ./custom/path/.env -- node index.js
 ```
 
+### PowerShell command separator
+
+When invoking `env-cmd` from PowerShell through npm's `.ps1` script, PowerShell can consume the `--` separator. Child command options such as Node's `-e` are then parsed as env-cmd options, which can lead to an unexpected `.rc` file parse error.
+
+Use two separators with the PowerShell script, or invoke the `.cmd` script with one separator.
+
+```powershell
+env-cmd -f .env -- -- node -e 'console.log(process.env.ENV1)'
+env-cmd.cmd -f .env -- node -e 'console.log(process.env.ENV1)'
+```
+
+With a local installation, invoking the JavaScript entry point directly also works with one separator.
+
+```powershell
+node ./node_modules/env-cmd/bin/env-cmd.js -f .env -- node -e 'console.log(process.env.ENV1)'
+```
+
 ## 📜 Help
 
 ```text
