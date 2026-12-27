@@ -33,6 +33,10 @@ export interface GetEnvVarOptions {
   verbose?: boolean
 }
 
+export interface SetEnvVarOptions extends GetEnvVarOptions {
+  noOverride?: boolean
+}
+
 export interface EnvCmdOptions extends GetEnvVarOptions {
   command: string
   commandArgs: string[]
