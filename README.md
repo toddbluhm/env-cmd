@@ -242,6 +242,28 @@ A function that parses environment variables from a `.env` or a `.rc` file
   - **`verbose`** { `boolean` }: Prints extra debug logs to `console.info` (default: `false`)
 - **Returns** { `Promise<object>` }: key is env var name and value is the env var value
 
+### `SetEnvVars`
+
+Load variables into the current `process.env` without spawning a command. For example,
+use this file as Jest's `globalSetup` to load `.env` before tests start:
+
+```js
+import { SetEnvVars } from 'env-cmd'
+
+export default SetEnvVars
+```
+
+`SetEnvVars` takes the same `envFile`, `rc` and `verbose` options as `GetEnvVars`.
+By default it overwrites matching names and leaves other variables alone. To keep
+existing values (including empty strings), pass `noOverride: true`:
+
+```js
+await SetEnvVars({ rc: { environments: ['base', 'test'] }, noOverride: true })
+```
+
+The returned `Promise<void>` rejects on a load error. Changes last for the lifetime
+of this process or until you change the values again.
+
 ## 🧙 Why
 
 Because sometimes it is just too cumbersome passing a lot of environment variables to scripts. It is
